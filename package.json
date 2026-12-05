@@ -2,7 +2,7 @@
   "name": "gladys-eight-sleep",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Eight Sleep integration for Gladys Assistant (cloud, bed presence, heating, sleep).",
   "type": "module",
   "main": "index.js",
   "scripts": {

@@ -4,78 +4,87 @@
   "name": "Eight Sleep",
   "description": {
     "en": "Eight Sleep smart mattresses: bed presence, temperature, sleep",
-    "fr": "Intégration Eight Sleep pour Gladys Assistant.",
-    "de": "Eight Sleep-Integration für Gladys Assistant.",
-    "es": "Integración de Eight Sleep para Gladys Assistant."
+    "fr": "Matelas Eight Sleep : présence au lit, chauffe, température et sommeil",
+    "de": "Eight Sleep Matratzen: Bettpräsenz, Heizung, Temperatur und Schlaf",
+    "es": "Colchones Eight Sleep: presencia en cama, calefacción, temperatura y sueño"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-eight-sleep:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-eight-sleep/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with your Eight Sleep account (the one of the mobile app). Eight Sleep has no local API: the integration talks to the Eight Sleep cloud.",
+        "fr": "Connectez-vous avec votre compte Eight Sleep (celui de l'application mobile). Eight Sleep n'a pas d'API locale : l'intégration passe par le cloud Eight Sleep.",
+        "de": "Melden Sie sich mit Ihrem Eight-Sleep-Konto an (dem der Mobil-App). Eight Sleep hat keine lokale API: die Integration nutzt die Eight-Sleep-Cloud.",
+        "es": "Inicie sesión con su cuenta de Eight Sleep (la de la app móvil). Eight Sleep no tiene API local: la integración usa la nube de Eight Sleep."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Eight Sleep account.",
+        "fr": "E-mail de votre compte Eight Sleep.",
+        "de": "E-Mail Ihres Eight-Sleep-Kontos.",
+        "es": "Correo de su cuenta de Eight Sleep."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Eight Sleep account.",
+        "fr": "Mot de passe de votre compte Eight Sleep.",
+        "de": "Passwort Ihres Eight-Sleep-Kontos.",
+        "es": "Contraseña de su cuenta de Eight Sleep."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the bed is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du lit, en secondes (une minute minimum).",
+        "de": "Wie oft das Bett gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la cama, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +94,287 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "bed_presence_changed",
+      "label": {
+        "en": "Bed presence changed",
+        "fr": "Présence au lit modifiée",
+        "de": "Bettpräsenz geändert",
+        "es": "Presencia en cama modificada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Someone got into or out of bed.",
+        "fr": "Quelqu'un s'est couché ou levé.",
+        "de": "Jemand ist ins Bett gegangen oder aufgestanden.",
+        "es": "Alguien se acostó o se levantó."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Bed side",
+            "fr": "Côté du lit",
+            "de": "Bettseite",
+            "es": "Lado de la cama"
+          },
+          "required": true
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "entered",
+              "label": {
+                "en": "Got into bed",
+                "fr": "Couché",
+                "de": "Ins Bett gegangen",
+                "es": "Acostado"
+              }
+            },
+            {
+              "value": "left",
+              "label": {
+                "en": "Left the bed",
+                "fr": "Levé",
+                "de": "Aufgestanden",
+                "es": "Levantado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Change (entered or left)",
+            "fr": "Changement (entered ou left)",
+            "de": "Änderung (entered oder left)",
+            "es": "Cambio (entered o left)"
+          }
+        },
+        {
+          "key": "side",
+          "type": "string",
+          "label": {
+            "en": "Bed side (left or right)",
+            "fr": "Côté du lit (left ou right)",
+            "de": "Bettseite (left oder right)",
+            "es": "Lado de la cama (left o right)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sleep_session_completed",
+      "label": {
+        "en": "Sleep session completed",
+        "fr": "Nuit de sommeil terminée",
+        "de": "Schlafsitzung beendet",
+        "es": "Sesión de sueño terminada"
+      },
+      "description": {
+        "en": "A sleep session ended, with its score.",
+        "fr": "Une session de sommeil est terminée, avec son score.",
+        "de": "Eine Schlafsitzung ist beendet, mit ihrer Bewertung.",
+        "es": "Una sesión de sueño terminó, con su puntuación."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Bed side",
+            "fr": "Côté du lit",
+            "de": "Bettseite",
+            "es": "Lado de la cama"
+          },
+          "required": true
+        }
+      ],
+      "variables": [
+        {
+          "key": "score",
+          "type": "number",
+          "label": {
+            "en": "Sleep score",
+            "fr": "Score de sommeil",
+            "de": "Schlafbewertung",
+            "es": "Puntuación de sueño"
+          }
+        },
+        {
+          "key": "duration_minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (min)",
+            "fr": "Durée (min)",
+            "de": "Dauer (Min.)",
+            "es": "Duración (min)"
+          }
+        },
+        {
+          "key": "side",
+          "type": "string",
+          "label": {
+            "en": "Bed side (left or right)",
+            "fr": "Côté du lit (left ou right)",
+            "de": "Bettseite (left oder right)",
+            "es": "Lado de la cama (left o right)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_heating",
+      "label": {
+        "en": "Set the bed heating",
+        "fr": "Régler la chauffe du lit",
+        "de": "Bettheizung einstellen",
+        "es": "Ajustar la calefacción de la cama"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn a bed side on at a level from -100 (cool) to 100 (hot).",
+        "fr": "Allume un côté du lit à un niveau de -100 (froid) à 100 (chaud).",
+        "de": "Schaltet eine Bettseite auf eine Stufe von -100 (kühl) bis 100 (heiß) ein.",
+        "es": "Enciende un lado de la cama a un nivel de -100 (frío) a 100 (caliente)."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Bed side",
+            "fr": "Côté du lit",
+            "de": "Bettseite",
+            "es": "Lado de la cama"
+          },
+          "required": true
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level (-100 to 100)",
+            "fr": "Niveau (-100 à 100)",
+            "de": "Stufe (-100 bis 100)",
+            "es": "Nivel (-100 a 100)"
+          },
+          "required": true,
+          "default": 0,
+          "min": -100,
+          "max": 100
+        }
+      ],
+      "outputs": [
+        {
+          "key": "heating_on",
+          "type": "boolean",
+          "label": {
+            "en": "Heating on",
+            "fr": "Chauffe active",
+            "de": "Heizung an",
+            "es": "Calefacción activa"
+          }
+        },
+        {
+          "key": "level",
+          "type": "number",
+          "label": {
+            "en": "Level applied",
+            "fr": "Niveau appliqué",
+            "de": "Angewandte Stufe",
+            "es": "Nivel aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "turn_off_heating",
+      "label": {
+        "en": "Turn off the bed heating",
+        "fr": "Couper la chauffe du lit",
+        "de": "Bettheizung ausschalten",
+        "es": "Apagar la calefacción de la cama"
+      },
+      "description": {
+        "en": "Turn the heating of a bed side off.",
+        "fr": "Éteint la chauffe d'un côté du lit.",
+        "de": "Schaltet die Heizung einer Bettseite aus.",
+        "es": "Apaga la calefacción de un lado de la cama."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Bed side",
+            "fr": "Côté du lit",
+            "de": "Bettseite",
+            "es": "Lado de la cama"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "heating_on",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Heating on",
+            "fr": "Chauffe active",
+            "de": "Heizung an",
+            "es": "Calefacción activa"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "bed_status",
+      "label": {
+        "en": "Bed status",
+        "fr": "État du lit",
+        "de": "Bettstatus",
+        "es": "Estado de la cama"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Presence and heating of each bed side, with a button to turn the heating off.",
+        "fr": "Présence et chauffe de chaque côté du lit, avec un bouton pour couper la chauffe.",
+        "de": "Anwesenheit und Heizung jeder Bettseite, mit Taste zum Ausschalten.",
+        "es": "Presencia y calefacción de cada lado de la cama, con botón para apagar."
+      },
+      "icon": "moon",
+      "action_timeout_seconds": 30
     }
   ]
 }
